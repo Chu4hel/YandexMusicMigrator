@@ -1,6 +1,7 @@
 import Fs from "fs";
 import {LoginException, AddException, DeleteException, InternetException, BaseException} from "./exceptions";
 import Functions from "./functions";
+import fetch from 'node-fetch';
 
 (async () => {
   const Puppeteer = await Functions.require("puppeteer");
@@ -46,7 +47,7 @@ import Functions from "./functions";
 
     const pageTemp = await browser.newPage();
 
-    const fetch = require(`node-fetch`);
+
     const response = await fetch("https://music.yandex.ru/handlers/library.jsx?owner=" + nickname + "&filter=tracks&likeFilter=favorite&sort=&dir=&lang=ru&external-domain=music.yandex.ru&overembed=false", {
       method: `GET`,
       mode: `cors`,
