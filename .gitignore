@@ -1,7 +1,7 @@
 exceptions.js
 dist/
+build/
 node_modules/
 .idea/
 *.exe
 *.rar
-*.exe
