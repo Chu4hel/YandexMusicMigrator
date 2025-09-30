@@ -1,5 +1,6 @@
-const Cp = require('child_process');
+
 const Fs = require(`fs`);
+import Readline from 'readline';
 
 const log = (s) => {
   console.log(`${s}`);
@@ -149,7 +150,6 @@ export default class Functions {
   };
 
   static read = async () => {
-    const Readline = await this.require(`readline`);
     const rl = Readline.createInterface(process.stdin, process.stdout);
     return new Promise((res) => {
       rl.question(`> `, function (answer) {
@@ -204,21 +204,5 @@ export default class Functions {
     await page.click(s);
   };
 
-  static require = async (module) => {
-    try {
-      require.resolve(module);
-    } catch (e) {
-      console.log(`> Could not resolve ${module}. Installing...`);
-      Cp.execSync(`npm install ${module}`);
-      await setImmediate(() => {});
-      console.log(`> "${module}" has been installed`);
-    }
 
-    try {
-      return require(module);
-    } catch (e) {
-      console.log(`Could not include "${module}". Restart the script`);
-      process.exit(1);
-    }
-  }
 }

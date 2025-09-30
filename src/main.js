@@ -2,10 +2,11 @@ import Fs from "fs";
 import {LoginException, AddException, DeleteException, InternetException, BaseException} from "./exceptions";
 import Functions from "./functions";
 import fetch from 'node-fetch';
+import Puppeteer from 'puppeteer';
+import Chalk from 'chalk';
 
 (async () => {
-  const Puppeteer = await Functions.require("puppeteer");
-  const Chalk = await Functions.require("chalk");
+
 
   const log = (s) => {
     console.log(`${s}`);
